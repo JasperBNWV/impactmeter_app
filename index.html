@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="nl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="ImpactMeter - Evalueer je workshop ervaring met 5 korte vragen">
+    <title>ImpactMeter | Workshop Evaluatie</title>
+
+    <!-- Flavicon & App Icons -->
+    <link rel="icon" type="image/png" href="resources/favicon.png">
+    <link rel="apple-touch-icon" href="resources/apple-touch-icon.png">
+
+    <!-- iOS Web App Settings -->
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="ImpactMeter">
+
+    <link rel="stylesheet" href="styles.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="app-container">
+        <!-- Progress Bar -->
+        <div class="progress-container" id="progressContainer">
+            <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <!-- Screen 1: Welcome -->
+        <section class="screen active" id="screen-welcome">
+            <div class="screen-content welcome-screen">
+                <div class="welcome-icon">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="currentColor">
+                        <path
+                            d="M11.25 4.533A9.707 9.707 0 006 3a9.735 9.735 0 00-3.25.555.75.75 0 00-.5.707v14.25a.75.75 0 001 .707A8.237 8.237 0 016 18.75c1.995 0 3.823.707 5.25 1.886V4.533zM12.75 20.636A8.214 8.214 0 0118 18.75c.966 0 1.89.166 2.75.47a.75.75 0 001-.708V4.262a.75.75 0 00-.5-.707A9.735 9.735 0 0018 3a9.707 9.707 0 00-5.25 1.533v16.103z" />
+                    </svg>
+                </div>
+                <h1>Mogen we je 5 vragen stellen over de workshop?</h1>
+                <p class="subtitle">Het duurt maar 1 minuutje!</p>
+                <button class="btn btn-primary btn-large" onclick="nextScreen()">
+                    Ja, laten we beginnen!
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor" class="btn-icon">
+                        <path fill-rule="evenodd"
+                            d="M3 10a.75.75 0 01.75-.75h10.638L10.23 5.29a.75.75 0 111.04-1.08l5.5 5.25a.75.75 0 010 1.08l-5.5 5.25a.75.75 0 11-1.04-1.08l4.158-3.96H3.75A.75.75 0 013 10z"
+                            clip-rule="evenodd" />
+                    </svg>
+                </button>
+            </div>
+        </section>
+
+        <!-- Screen 2: Question 1 - Experience -->
+        <section class="screen" id="screen-q1">
+            <div class="screen-content">
+                <h2 class="question-title">Hoe vond je deze activiteit vandaag?</h2>
+                <div class="options-container" id="q1-options">
+                    <button class="option-btn" data-value="Heel leuk" onclick="selectOption(this, 'q1', false)">
+                        <span class="emoji">😊</span>
+                        <span class="option-text">Heel leuk</span>
+                    </button>
+                    <button class="option-btn" data-value="Leuk" onclick="selectOption(this, 'q1', false)">
+                        <span class="emoji">🙂</span>
+                        <span class="option-text">Leuk</span>
+                    </button>
+                    <button class="option-btn" data-value="Gaat wel" onclick="selectOption(this, 'q1', false)">
+                        <span class="emoji">😐</span>
+                        <span class="option-text">Gaat wel</span>
+                    </button>
+                    <button class="option-btn" data-value="Moeilijk" onclick="selectOption(this, 'q1', false)">
+                        <span class="emoji">😕</span>
+                        <span class="option-text">Moeilijk</span>
+                    </button>
+                    <button class="option-btn" data-value="Niet leuk" onclick="selectOption(this, 'q1', false)">
+                        <span class="emoji">😢</span>
+                        <span class="option-text">Niet leuk</span>
+                    </button>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="prevScreen()">« Terug</button>
+                    <button class="btn btn-primary" id="q1-next" onclick="nextScreen()" disabled>Volgende vraag
+                        »</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 3: Question 2 - Growth (max 2) -->
+        <section class="screen" id="screen-q2">
+            <div class="screen-content">
+                <h2 class="question-title">Wat kon jij aan het einde van de activiteit beter dan aan het begin?</h2>
+                <p class="question-hint">(Kies maximaal 2)</p>
+                <div class="options-container" id="q2-options">
+                    <button class="option-btn" data-value="Ik durfde dingen uit te proberen"
+                        onclick="selectOption(this, 'q2', true, 2)">
+                        <span class="option-text">Ik durfde dingen uit te proberen</span>
+                    </button>
+                    <button class="option-btn" data-value="Ik snap nu beter hoe dit werkt"
+                        onclick="selectOption(this, 'q2', true, 2)">
+                        <span class="option-text">Ik snap nu beter hoe dit werkt</span>
+                    </button>
+                    <button class="option-btn" data-value="Ik kon zelf iets maken"
+                        onclick="selectOption(this, 'q2', true, 2)">
+                        <span class="option-text">Ik kon zelf iets maken</span>
+                    </button>
+                    <button class="option-btn" data-value="Ik kon iemand helpen"
+                        onclick="selectOption(this, 'q2', true, 2)">
+                        <span class="option-text">Ik kon iemand helpen</span>
+                    </button>
+                    <button class="option-btn" data-value="Ik weet het nog niet"
+                        onclick="selectOption(this, 'q2', true, 2)">
+                        <span class="option-text">Ik weet het nog niet</span>
+                    </button>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="prevScreen()">« Terug</button>
+                    <button class="btn btn-primary" id="q2-next" onclick="nextScreen()" disabled>Volgende vraag
+                        »</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 4: Question 3 - Confidence -->
+        <section class="screen" id="screen-q3">
+            <div class="screen-content">
+                <h2 class="question-title">Hoe voelde jij je tijdens het werken?</h2>
+                <div class="options-container" id="q3-options">
+                    <button class="option-btn" data-value="Ik voelde me zeker"
+                        onclick="selectOption(this, 'q3', false)">
+                        <span class="emoji">👍</span>
+                        <span class="option-text">Ik voelde me zeker</span>
+                    </button>
+                    <button class="option-btn" data-value="Het ging meestal goed"
+                        onclick="selectOption(this, 'q3', false)">
+                        <span class="emoji">😊</span>
+                        <span class="option-text">Het ging meestal goed</span>
+                    </button>
+                    <button class="option-btn" data-value="Soms lastig, soms oké"
+                        onclick="selectOption(this, 'q3', false)">
+                        <span class="emoji">😐</span>
+                        <span class="option-text">Soms lastig, soms oké</span>
+                    </button>
+                    <button class="option-btn" data-value="Ik vond het lastig"
+                        onclick="selectOption(this, 'q3', false)">
+                        <span class="emoji">😕</span>
+                        <span class="option-text">Ik vond het lastig</span>
+                    </button>
+                    <button class="option-btn" data-value="Ik had veel hulp nodig"
+                        onclick="selectOption(this, 'q3', false)">
+                        <span class="emoji">😰</span>
+                        <span class="option-text">Ik had veel hulp nodig</span>
+                    </button>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="prevScreen()">« Terug</button>
+                    <button class="btn btn-primary" id="q3-next" onclick="nextScreen()" disabled>Volgende vraag
+                        »</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 5: Question 4 - Transfer (max 2) -->
+        <section class="screen" id="screen-q4">
+            <div class="screen-content">
+                <h2 class="question-title">Wat zou je na vandaag willen doen?</h2>
+                <p class="question-hint">(Kies maximaal 2)</p>
+                <div class="options-container" id="q4-options">
+                    <button class="option-btn" data-value="Nog een keer zo'n activiteit doen"
+                        onclick="selectOption(this, 'q4', true, 2)">
+                        <span class="option-text">Nog een keer zo'n activiteit doen</span>
+                    </button>
+                    <button class="option-btn" data-value="Thuis verder proberen"
+                        onclick="selectOption(this, 'q4', true, 2)">
+                        <span class="option-text">Thuis verder proberen</span>
+                    </button>
+                    <button class="option-btn" data-value="Iemand anders laten zien hoe het werkt"
+                        onclick="selectOption(this, 'q4', true, 2)">
+                        <span class="option-text">Iemand anders laten zien hoe het werkt</span>
+                    </button>
+                    <button class="option-btn" data-value="Iets nieuws maken met wat ik vandaag deed"
+                        onclick="selectOption(this, 'q4', true, 2)">
+                        <span class="option-text">Iets nieuws maken met wat ik vandaag deed</span>
+                    </button>
+                    <button class="option-btn" data-value="Niets / weet ik niet"
+                        onclick="selectOption(this, 'q4', true, 2)">
+                        <span class="option-text">Niets / weet ik niet</span>
+                    </button>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="prevScreen()">« Terug</button>
+                    <button class="btn btn-primary" id="q4-next" onclick="nextScreen()" disabled>Volgende vraag
+                        »</button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 6: Question 5 - Open Question -->
+        <section class="screen" id="screen-q5">
+            <div class="screen-content">
+                <h2 class="question-title">Wat vond je het leukste, lastigste of meest opvallende vandaag?</h2>
+                <p class="question-hint">(optioneel, max 1 zin)</p>
+                <div class="text-input-container">
+                    <textarea id="q5-input" class="text-input" placeholder="Vul in.." maxlength="200"
+                        oninput="updateCharCount()"></textarea>
+                    <div class="char-count"><span id="charCount">0</span>/200</div>
+                </div>
+                <div class="navigation">
+                    <button class="btn btn-secondary" onclick="prevScreen()">« Terug</button>
+                    <button class="btn btn-primary btn-submit" onclick="submitAnswers()">
+                        Verstuur je antwoorden!
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" fill="currentColor"
+                            class="btn-icon">
+                            <path
+                                d="M3.105 2.289a.75.75 0 00-.826.95l1.414 4.925A1.5 1.5 0 005.135 9.25h6.115a.75.75 0 010 1.5H5.135a1.5 1.5 0 00-1.442 1.086l-1.414 4.926a.75.75 0 00.826.95 28.896 28.896 0 0015.293-7.154.75.75 0 000-1.115A28.897 28.897 0 003.105 2.289z" />
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </section>
+
+        <!-- Screen 7: Thank You -->
+        <section class="screen" id="screen-thanks">
+            <div class="screen-content thank-you-screen">
+                <h1 class="thank-you-title">Bedankt voor het invullen!</h1>
+                <div class="thank-you-gif">
+                    <img src="resources/thumbs-thumbs-up-kid.gif" alt="Thumbs up kid" id="thankYouGif">
+                </div>
+                <button class="btn btn-primary btn-large" onclick="closeWindow()">
+                    Sluit dit venster
+                </button>
+            </div>
+        </section>
+
+        <!-- Loading Overlay -->
+        <div class="loading-overlay" id="loadingOverlay">
+            <div class="loading-spinner"></div>
+            <p>Even geduld, we versturen je antwoorden...</p>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+
+</html>
