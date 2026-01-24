@@ -6,16 +6,6 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="ImpactMeter - Evalueer je workshop ervaring met 5 korte vragen">
     <title>ImpactMeter | Workshop Evaluatie</title>
-
-    <!-- Flavicon & App Icons -->
-    <link rel="icon" type="image/png" href="resources/favicon.png">
-    <link rel="apple-touch-icon" href="resources/apple-touch-icon.png">
-
-    <!-- iOS Web App Settings -->
-    <meta name="apple-mobile-web-app-capable" content="yes">
-    <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="ImpactMeter">
-
     <link rel="stylesheet" href="styles.css">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -68,13 +58,14 @@
                         <span class="emoji">😐</span>
                         <span class="option-text">Gaat wel</span>
                     </button>
-                    <button class="option-btn" data-value="Moeilijk" onclick="selectOption(this, 'q1', false)">
+                    <button class="option-btn" data-value="Niet zo leuk" onclick="selectOption(this, 'q1', false)">
                         <span class="emoji">😕</span>
-                        <span class="option-text">Moeilijk</span>
+                        <span class="option-text">Niet zo leuk</span>
                     </button>
-                    <button class="option-btn" data-value="Niet leuk" onclick="selectOption(this, 'q1', false)">
+                    <button class="option-btn" data-value="Helemaal niet leuk"
+                        onclick="selectOption(this, 'q1', false)">
                         <span class="emoji">😢</span>
-                        <span class="option-text">Niet leuk</span>
+                        <span class="option-text">Helemaal niet leuk</span>
                     </button>
                 </div>
                 <div class="navigation">
@@ -223,7 +214,7 @@
             <div class="screen-content thank-you-screen">
                 <h1 class="thank-you-title">Bedankt voor het invullen!</h1>
                 <div class="thank-you-gif">
-                    <img src="resources/thumbs-thumbs-up-kid.gif" alt="Thumbs up kid" id="thankYouGif">
+                    <img src="./resources/thumbs-thumbs-up-kid.gif" alt="Thumbs up kid" id="thankYouGif">
                 </div>
                 <button class="btn btn-primary btn-large" onclick="closeWindow()">
                     Sluit dit venster
